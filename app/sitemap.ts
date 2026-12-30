@@ -59,30 +59,7 @@ const staticPages: MetadataRoute.Sitemap = [
   priority: 0.9,
 },
 
-  {
-    url: `${baseUrl}/plan`,
-    lastModified: new Date(),
-    changeFrequency: "weekly",
-    priority: 0.9,
-  },
-  {
-    url: `${baseUrl}/en/plan`,
-    lastModified: new Date(),
-    changeFrequency: "weekly",
-    priority: 0.9,
-  },
-  {
-    url: `${baseUrl}/ai`,
-    lastModified: new Date(),
-    changeFrequency: "weekly",
-    priority: 0.8,
-  },
-  {
-    url: `${baseUrl}/en/ai`,
-    lastModified: new Date(),
-    changeFrequency: "weekly",
-    priority: 0.8,
-  },
+
   {
     url: `${baseUrl}/contact`,
     lastModified: new Date(),
