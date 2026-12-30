@@ -149,6 +149,37 @@ setSubscriptionPlan(profile?.subscription_plan || "free");
 
     setProducts(data || []);
   }
+  async function notifyIndexNow() {
+  try {
+    const {
+      data: { session },
+    } = await supabase.auth.getSession();
+
+    if (!session) {
+      return;
+    }
+
+    const response = await fetch(
+      "/api/indexnow",
+      {
+        method: "POST",
+        headers: {
+          Authorization:
+            `Bearer ${session.access_token}`,
+        },
+      }
+    );
+
+    if (!response.ok) {
+      console.warn(
+        "IndexNow notification failed:",
+        response.status
+      );
+    }
+  } catch (error) {
+    console.error("IndexNow error:", error);
+  }
+}
 async function translateProductText(
   productName: string,
   productDescription: string
@@ -530,6 +561,8 @@ if (createdProductId !== undefined && createdProductId !== null) {
 );
       }
 
+          void notifyIndexNow();
+
       resetForm();
       setCategory("Без категория");
       await loadProducts(userId);
@@ -571,9 +604,11 @@ if (createdProductId !== undefined && createdProductId !== null) {
       return;
     }
 
-    setProducts((currentProducts) =>
+      setProducts((currentProducts) =>
       currentProducts.filter((product) => product.id !== id)
     );
+
+    void notifyIndexNow();
   }
 
   return (
