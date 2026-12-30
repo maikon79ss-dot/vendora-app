@@ -289,7 +289,37 @@ export default function ProductsPageEn() {
 
     setProducts(data || []);
   }
+    async function notifyIndexNow() {
+    try {
+      const {
+        data: { session },
+      } = await supabase.auth.getSession();
 
+      if (!session) {
+        return;
+      }
+
+      const response = await fetch(
+        "/api/indexnow",
+        {
+          method: "POST",
+          headers: {
+            Authorization:
+              `Bearer ${session.access_token}`,
+          },
+        }
+      );
+
+      if (!response.ok) {
+        console.warn(
+          "IndexNow notification failed:",
+          response.status
+        );
+      }
+    } catch (error) {
+      console.error("IndexNow error:", error);
+    }
+  }
   async function uploadImage() {
     if (!imageFile) return "";
 
@@ -576,6 +606,8 @@ export default function ProductsPageEn() {
         );
       }
 
+           void notifyIndexNow();
+
       resetForm();
       setCategory("Без категория");
       await loadProducts(userId);
@@ -664,12 +696,14 @@ export default function ProductsPageEn() {
       return;
     }
 
-    setProducts((currentProducts) =>
+       setProducts((currentProducts) =>
       currentProducts.filter(
         (product) =>
           product.id !== id
       )
     );
+
+    void notifyIndexNow();
   }
 
   return (
