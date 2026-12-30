@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
+  robots: {
+    index: false,
+    follow: true,
+  },
   title: "AI Assistant",
   description:
     "Use Vendora's smart assistant for SEO titles, keywords, meta descriptions, URL slugs, pricing and more.",
