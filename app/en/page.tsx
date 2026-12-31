@@ -23,9 +23,9 @@ export const metadata: Metadata = {
       "Create an online store with Vendora without coding. Add physical and digital products, accept orders and manage your store easily from one place.",
     images: [
       {
-        url: "/vendora-home-new.png",
-        width: 1536,
-        height: 1024,
+        url: "/vendora-og-en.png",
+width: 1200,
+height: 630,
         alt: "Vendora – online store builder",
       },
     ],
