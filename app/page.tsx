@@ -417,6 +417,20 @@ export default function Home() {
             </Link>
           </div>
         </div>
+        <div className="flex justify-center px-5 pb-8">
+  <a
+    href="https://www.producthunt.com/products/vendora-2?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-vendora-2"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    <img
+      alt="Vendora - Create your online store for free, without coding | Product Hunt"
+      width={250}
+      height={54}
+      src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1393543&theme=dark&t=1798731737612"
+    />
+  </a>
+</div>
       </footer>
     </main>
   );
